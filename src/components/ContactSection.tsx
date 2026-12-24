@@ -17,25 +17,25 @@ export function ContactSection() {
   };
 
   return (
-    <footer id="contact" className="relative border-t border-slate-800/80 bg-[#060B16] py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
+    <footer id="contact" className="relative border-t border-slate-800/80 bg-[#060B16] py-16 sm:py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        <div className="grid gap-10 sm:gap-12 lg:grid-cols-12 lg:items-end">
           <div className="min-w-0 lg:col-span-7">
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-sky-400">
               07 · Next Chapter
             </p>
-            <h2 className="mt-4 font-display text-4xl leading-tight tracking-tight text-white sm:text-6xl">
+            <h2 className="mt-4 font-display text-3xl leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
               Let’s connect and build something{' '}
               <span className="italic text-sky-300">meaningful</span>.
             </h2>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300">
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-300 sm:mt-5 sm:text-base">
               Open to Data Analyst, Analytics Engineer, and BI &amp; Microsoft Fabric roles where data accuracy, ownership, and executive clarity matter.
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-4">
+            <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="inline-flex items-center gap-2.5 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white transition-all hover:bg-blue-500"
+                className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white transition-all hover:bg-blue-500 sm:w-auto"
               >
                 <Mail className="h-4 w-4" />
                 <span>Email Praful</span>
@@ -44,7 +44,7 @@ export function ContactSection() {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-3.5 text-sm font-medium text-slate-200 transition-colors hover:border-slate-500"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-3.5 text-sm font-medium text-slate-200 transition-colors hover:border-slate-500 sm:w-auto"
               >
                 {copied ? (
                   <>
@@ -62,7 +62,7 @@ export function ContactSection() {
               <a
                 href={PROFILE.resumePath}
                 download="Praful_Jain_Resume.pdf"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/90 px-5 py-3.5 text-sm font-medium text-slate-100 transition-colors hover:border-sky-400/60"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900/90 px-5 py-3.5 text-sm font-medium text-slate-100 transition-colors hover:border-sky-400/60 sm:w-auto"
               >
                 <FileDown className="h-4 w-4 text-sky-400" />
                 <span>Download Resume</span>

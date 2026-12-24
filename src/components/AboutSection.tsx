@@ -4,14 +4,14 @@ import { EditorialPhoto } from './EditorialPhoto';
 
 export function AboutSection() {
   return (
-    <section id="about" className="relative bg-[#070D19] py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="mb-14 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <section id="about" className="relative bg-[#070D19] py-16 sm:py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between lg:mb-14">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-sky-400">
               01 · Editorial Profile
             </p>
-            <h2 className="mt-3 font-display text-4xl tracking-tight text-white sm:text-5xl">
+            <h2 className="mt-3 font-display text-3xl tracking-tight text-white sm:text-4xl lg:text-5xl">
               Built on rigor, ownership, and <span className="italic text-sky-300">trust</span>.
             </h2>
           </div>
@@ -20,12 +20,12 @@ export function AboutSection() {
           </p>
         </div>
 
-        <div className="editorial-rule mb-16" />
+        <div className="editorial-rule mb-10 sm:mb-16" />
 
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="grid gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Sticky Editorial Portrait */}
           <div className="min-w-0 lg:col-span-5">
-            <div className="mx-auto max-w-sm lg:sticky lg:top-28 lg:mx-0 lg:max-w-[390px]">
+            <div className="mx-auto max-w-[260px] sm:max-w-sm lg:sticky lg:top-28 lg:mx-0 lg:max-w-[390px]">
               <EditorialPhoto
                 src={ABOUT_PHOTO.src}
                 alt={ABOUT_PHOTO.alt}
@@ -41,7 +41,7 @@ export function AboutSection() {
           <div className="flex min-w-0 flex-col justify-between gap-10 lg:col-span-7">
             <div className="reveal-up space-y-6">
               <p className="text-xl leading-relaxed text-slate-100 sm:text-2xl sm:leading-relaxed">
-                I am a Data Analyst and Analytics Engineer with 2.5 years of experience delivering BI reporting, SQL transformations, and Microsoft Fabric solutions for US financial services and wealth management workflows.
+                I am a Data Analyst and Analytics Engineer with 2.5+ years of experience delivering BI reporting, SQL transformations, and Microsoft Fabric solutions for US financial services and wealth management workflows.
               </p>
               <p className="text-base leading-relaxed text-slate-300">
                 From translating ambiguous stakeholder questions into conformed Star Schema models to building DirectLake semantic layers over 100M+ cumulative financial and operational records, my focus is end-to-end reliability. I work comfortably both independently and alongside data engineering teams to keep enterprise reporting accurate, governed, and fast.

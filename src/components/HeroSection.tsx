@@ -6,7 +6,7 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen items-center overflow-hidden bg-[#0A1120] pt-24 pb-16 lg:pt-28"
+      className="relative flex min-h-screen items-center overflow-hidden bg-[#0A1120] pt-20 pb-12 sm:pt-24 sm:pb-16 lg:pt-28"
     >
       {/* Subtle architectural data grid + restrained radial depth */}
       <div className="bg-data-grid pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
@@ -52,34 +52,34 @@ export function HeroSection() {
         </defs>
       </svg>
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 lg:px-10">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
+        <div className="grid items-center gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Editorial Typography Column */}
-          <div className="min-w-0 lg:col-span-7">
-            <div className="hero-reveal mb-6 inline-flex items-center gap-2.5 rounded-full border border-slate-800 bg-slate-900/70 px-3.5 py-1.5 backdrop-blur-sm">
-              <span className="h-2 w-2 rounded-full bg-sky-400" />
-              <span className="font-mono text-xs tracking-wide text-slate-300">
+          <div className="order-2 min-w-0 lg:order-1 lg:col-span-7">
+            <div className="hero-reveal mb-4 inline-flex max-w-full items-center gap-2 rounded-full border border-slate-800 bg-slate-900/70 px-3 py-1.5 backdrop-blur-sm sm:mb-6 sm:px-3.5">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-sky-400" />
+              <span className="truncate font-mono text-[11px] tracking-wide text-slate-300 sm:text-xs">
                 {PROFILE.title}
               </span>
             </div>
 
-            <p className="hero-reveal text-sm font-semibold uppercase tracking-[0.22em] text-sky-400">
+            <p className="hero-reveal text-xs font-semibold uppercase tracking-[0.22em] text-sky-400 sm:text-sm">
               {PROFILE.name}
             </p>
 
-            <h1 className="hero-reveal mt-4 font-display text-4xl leading-[1.06] tracking-tight text-white sm:text-6xl lg:text-[4.5rem]">
+            <h1 className="hero-reveal mt-3 font-display text-4xl leading-[1.06] tracking-tight text-white sm:mt-4 sm:text-6xl lg:text-[4.5rem]">
               Turning data into{' '}
               <span className="italic text-sky-300">meaningful</span> decisions.
             </h1>
 
-            <p className="hero-reveal mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            <p className="hero-reveal mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:mt-6 sm:text-lg">
               {PROFILE.intro}
             </p>
 
-            <div className="hero-reveal mt-9 flex flex-wrap items-center gap-4">
+            <div className="hero-reveal mt-7 grid grid-cols-2 gap-3 sm:mt-9 sm:flex sm:flex-wrap sm:items-center sm:gap-4">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2.5 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-950/50 transition-all hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-sky-400/60"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-xs font-semibold text-white shadow-lg shadow-blue-950/50 transition-all hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-sky-400/60 sm:px-6 sm:py-3.5 sm:text-sm"
               >
                 <span>View My Work</span>
                 <ArrowUpRight className="h-4 w-4" />
@@ -88,29 +88,29 @@ export function HeroSection() {
               <a
                 href={PROFILE.resumePath}
                 download="Praful_Jain_Resume.pdf"
-                className="inline-flex items-center gap-2.5 rounded-xl border border-slate-700 bg-slate-900/80 px-6 py-3.5 text-sm font-semibold text-slate-100 transition-all hover:border-slate-500 hover:bg-slate-800/80 focus:outline-none focus:ring-2 focus:ring-slate-500/50"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 px-4 py-3 text-xs font-semibold text-slate-100 transition-all hover:border-slate-500 hover:bg-slate-800/80 focus:outline-none focus:ring-2 focus:ring-slate-500/50 sm:px-6 sm:py-3.5 sm:text-sm"
               >
                 <FileDown className="h-4 w-4 text-sky-400" />
-                <span>Download Resume</span>
+                <span>Resume</span>
               </a>
             </div>
 
             {/* Verified Key Facts Strip */}
-            <div className="hero-reveal mt-12 grid grid-cols-2 gap-6 border-t border-slate-800/90 pt-8 sm:grid-cols-4">
+            <div className="hero-reveal mt-8 grid grid-cols-2 gap-4 border-t border-slate-800/90 pt-6 sm:mt-12 sm:grid-cols-4 sm:gap-6 sm:pt-8">
               {KEY_FACTS.map((fact) => (
-                <div key={fact.label}>
-                  <p className="font-display text-3xl tracking-tight text-white sm:text-4xl">
+                <div key={fact.label} className="rounded-xl border border-slate-800/60 bg-slate-900/40 p-3 sm:border-0 sm:bg-transparent sm:p-0">
+                  <p className="font-display text-2xl tracking-tight text-white sm:text-4xl">
                     {fact.value}
                   </p>
-                  <p className="mt-1 text-xs leading-snug text-slate-400">{fact.label}</p>
+                  <p className="mt-1 text-[11px] leading-snug text-slate-400 sm:text-xs">{fact.label}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Right Portrait Column */}
-          <div className="hero-photo-wrap relative min-w-0 lg:col-span-5">
-            <div className="relative mx-auto max-w-sm lg:ml-auto lg:mr-0 lg:max-w-[390px] xl:max-w-[420px]">
+          {/* Right Portrait Column (appears first & compact on mobile, right side on desktop) */}
+          <div className="hero-photo-wrap relative order-1 min-w-0 lg:order-2 lg:col-span-5">
+            <div className="relative mx-auto max-w-[230px] sm:max-w-sm lg:ml-auto lg:mr-0 lg:max-w-[390px] xl:max-w-[420px]">
               {/* Architectural offset frame */}
               <div
                 className="pointer-events-none absolute inset-0 rounded-3xl border border-sky-400/15 sm:-inset-3"

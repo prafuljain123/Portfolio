@@ -15,14 +15,14 @@ export function ProjectShowcaseSection() {
   }, []);
 
   return (
-    <section id="projects" className="relative bg-[#070D19] py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="mb-14 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <section id="projects" className="relative bg-[#070D19] py-16 sm:py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between lg:mb-14">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-sky-400">
               05 · Selected Case Studies
             </p>
-            <h2 className="mt-3 font-display text-4xl tracking-tight text-white sm:text-5xl">
+            <h2 className="mt-3 font-display text-3xl tracking-tight text-white sm:text-4xl lg:text-5xl">
               Production systems &amp; <span className="italic text-sky-300">analytical</span> impact.
             </h2>
           </div>
@@ -36,7 +36,7 @@ export function ProjectShowcaseSection() {
             <article
               key={project.id}
               onClick={() => setSelectedProject(project)}
-              className="reveal-card group flex cursor-pointer flex-col justify-between rounded-3xl border border-slate-800/90 bg-[#0c1526]/90 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-sky-500/45 hover:bg-[#0f1a30] sm:p-8"
+              className="reveal-card group flex cursor-pointer flex-col justify-between rounded-3xl border border-slate-800/90 bg-[#0c1526]/90 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-sky-500/45 hover:bg-[#0f1a30] sm:p-8"
             >
               <div>
                 <div className="flex items-center justify-between gap-4">

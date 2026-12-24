@@ -75,15 +75,15 @@ export function PhotographyStorySection() {
     <section
       id="story"
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#0A1120] py-24 sm:py-32"
+      className="relative overflow-hidden bg-[#0A1120] py-16 sm:py-24 lg:py-32"
     >
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between lg:mb-10">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-sky-400">
               04 · Visual Narrative &amp; Milestones
             </p>
-            <h2 className="mt-3 font-display text-4xl tracking-tight text-white sm:text-5xl">
+            <h2 className="mt-3 font-display text-3xl tracking-tight text-white sm:text-4xl lg:text-5xl">
               Beyond the <span className="italic text-sky-300">dashboards</span>.
             </h2>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-400">
@@ -138,7 +138,7 @@ export function PhotographyStorySection() {
         onMouseLeave={() => setIsUserInteracting(false)}
         onTouchStart={() => setIsUserInteracting(true)}
         onTouchEnd={() => setIsUserInteracting(false)}
-        className="no-scrollbar mx-auto flex max-w-7xl gap-6 overflow-x-auto px-6 pb-4 lg:px-10"
+        className="no-scrollbar mx-auto flex max-w-7xl gap-4 overflow-x-auto px-4 pb-4 sm:gap-6 sm:px-6 lg:px-10"
       >
         {GALLERY_PHOTOS.map((photo) => (
           <button

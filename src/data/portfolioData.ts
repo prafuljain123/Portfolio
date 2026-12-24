@@ -62,7 +62,7 @@ export const PROFILE = {
   title: 'Data Analyst | SQL | Power BI | Microsoft Fabric',
   subTitle: 'BI & Analytics Engineering · 5x Microsoft Certified',
   intro:
-    'Data Analyst & Analytics Engineer with ~2.5 years of enterprise experience building governed semantic models, SQL transformations, and executive Power BI reporting for US financial services and wealth management.',
+    'Data Analyst & Analytics Engineer with 2.5+ years of enterprise experience building governed semantic models, SQL transformations, and executive Power BI reporting for US financial services and wealth management.',
   location: 'Noida, India',
   email: 'prafuljain303@gmail.com',
   phone: '+91 6395455253',
@@ -72,7 +72,7 @@ export const PROFILE = {
 };
 
 export const KEY_FACTS = [
-  { value: '2.5 Yrs', label: 'Enterprise Data & BI Experience' },
+  { value: '2.5+ Yrs', label: 'Enterprise Data & BI Experience' },
   { value: '100M+', label: 'Financial & Operational Records Modeled' },
   { value: '~30%', label: 'Faster Ingestion via Medallion Optimization' },
   { value: '5x', label: 'Microsoft Certified (Fabric, BI, Azure)' },

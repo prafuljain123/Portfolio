@@ -6,14 +6,14 @@ export function ExperienceSection() {
   const [awardOpen, setAwardOpen] = useState(false);
 
   return (
-    <section id="experience" className="relative bg-[#070D19] py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="mb-14 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <section id="experience" className="relative bg-[#070D19] py-16 sm:py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between lg:mb-14">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-sky-400">
               03 · Professional Experience
             </p>
-            <h2 className="mt-3 font-display text-4xl tracking-tight text-white sm:text-5xl">
+            <h2 className="mt-3 font-display text-3xl tracking-tight text-white sm:text-4xl lg:text-5xl">
               Enterprise delivery at <span className="italic text-sky-300">{EXPERIENCE.company}</span>.
             </h2>
           </div>
@@ -72,24 +72,24 @@ export function ExperienceSection() {
         </div>
 
         {/* Animated Vertical Timeline */}
-        <div className="relative pl-6 sm:pl-10">
+        <div className="relative pl-0 sm:pl-10">
           {/* Timeline Track */}
           <div
-            className="absolute top-2 bottom-2 left-2 w-[2px] bg-slate-800 sm:left-4"
+            className="absolute top-2 bottom-2 left-4 hidden w-[2px] bg-slate-800 sm:block"
             aria-hidden="true"
           >
             <div className="timeline-progress h-full w-full origin-top bg-gradient-to-b from-sky-400 via-blue-500 to-transparent" />
           </div>
 
-          <div className="space-y-8">
+          <div className="space-y-5 sm:space-y-8">
             {EXPERIENCE.pillars.map((item) => (
               <article
                 key={item.id}
-                className="reveal-up relative rounded-2xl border border-slate-800/80 bg-[#0c1526]/85 p-6 transition-all duration-300 hover:border-sky-500/40 sm:p-8"
+                className="reveal-up relative rounded-2xl border border-slate-800/80 bg-[#0c1526]/85 p-5 transition-all duration-300 hover:border-sky-500/40 sm:p-8"
               >
                 {/* Timeline Node */}
                 <span
-                  className="absolute top-8 -left-[23px] h-3.5 w-3.5 rounded-full border-2 border-sky-400 bg-[#070D19] sm:-left-[31px]"
+                  className="absolute top-8 -left-[31px] hidden h-3.5 w-3.5 rounded-full border-2 border-sky-400 bg-[#070D19] sm:block"
                   aria-hidden="true"
                 />
 

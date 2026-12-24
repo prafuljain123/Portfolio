@@ -78,14 +78,14 @@ export function CertificationsSection() {
   const [previewCert, setPreviewCert] = useState<Certification | null>(null);
 
   return (
-    <section id="certifications" className="relative bg-[#0A1120] py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="mb-14 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <section id="certifications" className="relative bg-[#0A1120] py-16 sm:py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between lg:mb-14">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-sky-400">
               06 · Credentials
             </p>
-            <h2 className="mt-3 font-display text-4xl tracking-tight text-white sm:text-5xl">
+            <h2 className="mt-3 font-display text-3xl tracking-tight text-white sm:text-4xl lg:text-5xl">
               5x <span className="italic text-sky-300">Microsoft</span> Certified.
             </h2>
           </div>

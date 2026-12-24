@@ -15,14 +15,14 @@ export function SkillsSection() {
   const activeGroup = SKILL_GROUPS.find((g) => g.id === activeId) ?? SKILL_GROUPS[0];
 
   return (
-    <section id="expertise" className="relative bg-[#0A1120] py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <section id="expertise" className="relative bg-[#0A1120] py-16 sm:py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between lg:mb-12">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-sky-400">
               02 · Technical Expertise
             </p>
-            <h2 className="mt-3 font-display text-4xl tracking-tight text-white sm:text-5xl">
+            <h2 className="mt-3 font-display text-3xl tracking-tight text-white sm:text-4xl lg:text-5xl">
               Precision analytics, from <span className="italic text-sky-300">OneLake</span> to executive decisions.
             </h2>
           </div>
@@ -31,9 +31,9 @@ export function SkillsSection() {
           </p>
         </div>
 
-        {/* Interactive Category Selector */}
+        {/* Interactive Category Selector (horizontal scroll bar on mobile, wrapping tabs on desktop) */}
         <div
-          className="mb-10 flex flex-wrap gap-2.5"
+          className="no-scrollbar mb-6 flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:mb-10 sm:flex-wrap sm:gap-2.5 sm:overflow-visible sm:pb-0"
           role="tablist"
           aria-label="Technical skill categories"
         >
@@ -47,7 +47,7 @@ export function SkillsSection() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveId(group.id)}
-                className={`inline-flex items-center gap-2.5 rounded-xl border px-4 py-2.5 text-sm font-medium transition-all ${
+                className={`inline-flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-medium transition-all sm:gap-2.5 sm:px-4 sm:py-2.5 sm:text-sm ${
                   isActive
                     ? 'border-sky-400/60 bg-blue-600/15 text-white shadow-lg shadow-blue-950/30'
                     : 'border-slate-800 bg-[#0d1629] text-slate-400 hover:border-slate-700 hover:text-slate-200'
@@ -90,8 +90,8 @@ export function SkillsSection() {
           </div>
         </div>
 
-        {/* Compact All-Stack Overview Strip */}
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        {/* Compact All-Stack Overview Strip (hidden on mobile to reduce clutter) */}
+        <div className="mt-8 hidden gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-5">
           {SKILL_GROUPS.map((group) => {
             const Icon = CATEGORY_ICONS[group.id] ?? Database;
             return (
