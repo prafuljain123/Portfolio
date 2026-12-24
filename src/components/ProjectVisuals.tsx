@@ -9,23 +9,23 @@ interface ProjectVisualProps {
 export function ProjectVisual({ type, compact = false }: ProjectVisualProps) {
   if (type === 'aum-dashboard') {
     return (
-      <div className="rounded-xl border border-slate-800 bg-[#070d19] p-4 sm:p-5">
-        <div className="mb-3 flex items-center justify-between text-[11px] font-mono text-slate-400">
+      <div className="rounded-xl border border-slate-800 bg-[#070d19] p-3.5 sm:p-5">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-1.5 text-[10px] font-mono text-slate-400 sm:text-[11px]">
           <span>SYNTHETIC WEALTH KPI PREVIEW</span>
           <span className="text-sky-400">Star Schema · DAX</span>
         </div>
-        <div className="grid grid-cols-3 gap-2.5">
-          <div className="rounded-lg border border-slate-800/80 bg-[#0c1526] p-2.5">
+        <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5">
+          <div className="min-w-0 rounded-lg border border-slate-800/80 bg-[#0c1526] p-2 sm:p-2.5">
             <p className="text-[10px] text-slate-400">Total AUM</p>
-            <p className="mt-0.5 font-mono text-sm font-semibold text-white">$4.82B</p>
+            <p className="mt-0.5 font-mono text-xs font-semibold text-white sm:text-sm">$4.82B</p>
           </div>
-          <div className="rounded-lg border border-slate-800/80 bg-[#0c1526] p-2.5">
+          <div className="min-w-0 rounded-lg border border-slate-800/80 bg-[#0c1526] p-2 sm:p-2.5">
             <p className="text-[10px] text-slate-400">Net Inflow</p>
-            <p className="mt-0.5 font-mono text-sm font-semibold text-sky-400">+$142M</p>
+            <p className="mt-0.5 font-mono text-xs font-semibold text-sky-400 sm:text-sm">+$142M</p>
           </div>
-          <div className="rounded-lg border border-slate-800/80 bg-[#0c1526] p-2.5">
+          <div className="min-w-0 rounded-lg border border-slate-800/80 bg-[#0c1526] p-2 sm:p-2.5">
             <p className="text-[10px] text-slate-400">Liquidity</p>
-            <p className="mt-0.5 font-mono text-sm font-semibold text-emerald-400">14.6%</p>
+            <p className="mt-0.5 font-mono text-xs font-semibold text-emerald-400 sm:text-sm">14.6%</p>
           </div>
         </div>
         {!compact && (
@@ -64,8 +64,8 @@ export function ProjectVisual({ type, compact = false }: ProjectVisualProps) {
       { label: 'DirectLake', sub: 'Power BI Live', color: 'border-blue-400/60 text-blue-300' },
     ];
     return (
-      <div className="rounded-xl border border-slate-800 bg-[#070d19] p-4 sm:p-5">
-        <div className="mb-3 flex items-center justify-between text-[11px] font-mono text-slate-400">
+      <div className="rounded-xl border border-slate-800 bg-[#070d19] p-3.5 sm:p-5">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-1.5 text-[10px] font-mono text-slate-400 sm:text-[11px]">
           <span>ONELAKE MEDALLION FLOW</span>
           <span className="text-sky-400">100M+ Records</span>
         </div>
@@ -91,19 +91,19 @@ export function ProjectVisual({ type, compact = false }: ProjectVisualProps) {
 
   if (type === 'mcp-agent') {
     return (
-      <div className="rounded-xl border border-slate-800 bg-[#070d19] p-4 sm:p-5">
-        <div className="mb-3 flex items-center justify-between text-[11px] font-mono text-slate-400">
+      <div className="rounded-xl border border-slate-800 bg-[#070d19] p-3.5 sm:p-5">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-1.5 text-[10px] font-mono text-slate-400 sm:text-[11px]">
           <span>GOVERNED AI QUERY PATH</span>
           <span className="text-sky-400">Fabric Data Agents + MCP</span>
         </div>
-        <div className="space-y-2 font-mono text-xs">
-          <div className="flex min-w-0 items-center gap-2 rounded-lg border border-slate-800 bg-[#0c1526] px-3 py-2 text-slate-300">
-            <Cpu className="h-3.5 w-3.5 shrink-0 text-sky-400" />
-            <span className="min-w-0 truncate">Prompt: “Compare Q3 AUM variance by advisor region”</span>
+        <div className="space-y-2 font-mono text-[11px] sm:text-xs">
+          <div className="flex min-w-0 items-start gap-2 rounded-lg border border-slate-800 bg-[#0c1526] px-3 py-2 text-slate-300 sm:items-center">
+            <Cpu className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-400 sm:mt-0" />
+            <span className="min-w-0 break-words sm:truncate">Prompt: “Compare Q3 AUM variance by advisor region”</span>
           </div>
-          <div className="flex min-w-0 items-center gap-2 rounded-lg border border-sky-500/30 bg-sky-500/10 px-3 py-2 text-sky-200">
-            <Database className="h-3.5 w-3.5 shrink-0 text-sky-400" />
-            <span className="min-w-0 truncate">MCP → Governed Semantic Model (RLS Enforced)</span>
+          <div className="flex min-w-0 items-start gap-2 rounded-lg border border-sky-500/30 bg-sky-500/10 px-3 py-2 text-sky-200 sm:items-center">
+            <Database className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-400 sm:mt-0" />
+            <span className="min-w-0 break-words sm:truncate">MCP → Governed Semantic Model (RLS Enforced)</span>
           </div>
         </div>
       </div>
@@ -111,22 +111,22 @@ export function ProjectVisual({ type, compact = false }: ProjectVisualProps) {
   }
 
   return (
-    <div className="rounded-xl border border-slate-800 bg-[#070d19] p-4 sm:p-5">
-      <div className="mb-3 flex items-center justify-between text-[11px] font-mono text-slate-400">
+    <div className="rounded-xl border border-slate-800 bg-[#070d19] p-3.5 sm:p-5">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-1.5 text-[10px] font-mono text-slate-400 sm:text-[11px]">
         <span>RECONCILIATION GATE</span>
         <span className="text-emerald-400">Pre-Release Checks</span>
       </div>
-      <div className="space-y-2 font-mono text-xs">
-        <div className="flex items-center justify-between rounded-lg border border-slate-800 bg-[#0c1526] px-3 py-2">
+      <div className="space-y-2 font-mono text-[11px] sm:text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-800 bg-[#0c1526] px-3 py-2">
           <span className="flex items-center gap-2 text-slate-300">
-            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+            <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
             Source Ledger vs Gold Fact
           </span>
           <span className="text-emerald-400">0.00% Var</span>
         </div>
-        <div className="flex items-center justify-between rounded-lg border border-slate-800 bg-[#0c1526] px-3 py-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-800 bg-[#0c1526] px-3 py-2">
           <span className="flex items-center gap-2 text-slate-300">
-            <ShieldAlert className="h-3.5 w-3.5 text-sky-400" />
+            <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-sky-400" />
             Duplicate Key &amp; Null Audit
           </span>
           <span className="text-sky-300">Passed</span>

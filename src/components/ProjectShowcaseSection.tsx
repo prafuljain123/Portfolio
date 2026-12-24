@@ -36,10 +36,10 @@ export function ProjectShowcaseSection() {
             <article
               key={project.id}
               onClick={() => setSelectedProject(project)}
-              className="reveal-card group flex cursor-pointer flex-col justify-between rounded-3xl border border-slate-800/90 bg-[#0c1526]/90 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-sky-500/45 hover:bg-[#0f1a30] sm:p-8"
+              className="reveal-card group flex min-w-0 cursor-pointer flex-col justify-between rounded-3xl border border-slate-800/90 bg-[#0c1526]/90 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-sky-500/45 hover:bg-[#0f1a30] sm:p-8"
             >
-              <div>
-                <div className="flex items-center justify-between gap-4">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4">
                   <span className="font-mono text-xs uppercase tracking-widest text-sky-400">
                     {project.code}
                   </span>
@@ -48,7 +48,7 @@ export function ProjectShowcaseSection() {
                   </span>
                 </div>
 
-                <h3 className="mt-4 text-2xl font-semibold tracking-tight text-white transition-colors group-hover:text-sky-300">
+                <h3 className="mt-4 text-xl font-semibold tracking-tight text-white transition-colors group-hover:text-sky-300 sm:text-2xl">
                   {project.title}
                 </h3>
                 <p className="mt-1.5 text-sm font-medium text-slate-400">{project.subtitle}</p>
