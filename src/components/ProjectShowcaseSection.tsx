@@ -72,7 +72,7 @@ export function ProjectShowcaseSection() {
                   ))}
                 </div>
 
-                <div className="mt-5 flex items-center justify-between">
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs text-slate-400">{project.sanitizedNote}</span>
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-400 transition-transform group-hover:translate-x-0.5">
                     Inspect Case Study

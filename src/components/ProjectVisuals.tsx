@@ -97,13 +97,13 @@ export function ProjectVisual({ type, compact = false }: ProjectVisualProps) {
           <span className="text-sky-400">Fabric Data Agents + MCP</span>
         </div>
         <div className="space-y-2 font-mono text-xs">
-          <div className="flex items-center gap-2 rounded-lg border border-slate-800 bg-[#0c1526] px-3 py-2 text-slate-300">
+          <div className="flex min-w-0 items-center gap-2 rounded-lg border border-slate-800 bg-[#0c1526] px-3 py-2 text-slate-300">
             <Cpu className="h-3.5 w-3.5 shrink-0 text-sky-400" />
-            <span className="truncate">Prompt: “Compare Q3 AUM variance by advisor region”</span>
+            <span className="min-w-0 truncate">Prompt: “Compare Q3 AUM variance by advisor region”</span>
           </div>
-          <div className="flex items-center gap-2 rounded-lg border border-sky-500/30 bg-sky-500/10 px-3 py-2 text-sky-200">
+          <div className="flex min-w-0 items-center gap-2 rounded-lg border border-sky-500/30 bg-sky-500/10 px-3 py-2 text-sky-200">
             <Database className="h-3.5 w-3.5 shrink-0 text-sky-400" />
-            <span className="truncate">MCP → Governed Semantic Model (RLS Enforced)</span>
+            <span className="min-w-0 truncate">MCP → Governed Semantic Model (RLS Enforced)</span>
           </div>
         </div>
       </div>

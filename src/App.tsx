@@ -21,19 +21,24 @@ export function App() {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
 
-    const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
+    const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+    const lenis = isFinePointer
+      ? new Lenis({
+          duration: 1.15,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+        })
+      : null;
 
-    lenis.on('scroll', ScrollTrigger.update);
-
-    const raf = (time: number) => {
-      lenis.raf(time * 1000);
-    };
-    gsap.ticker.add(raf);
-    gsap.ticker.lagSmoothing(0);
+    let raf: ((time: number) => void) | null = null;
+    if (lenis) {
+      lenis.on('scroll', ScrollTrigger.update);
+      raf = (time: number) => {
+        lenis.raf(time * 1000);
+      };
+      gsap.ticker.add(raf);
+      gsap.ticker.lagSmoothing(0);
+    }
 
     const ctx = gsap.context(() => {
       // Hero entrance
@@ -120,13 +125,13 @@ export function App() {
 
     return () => {
       ctx.revert();
-      gsap.ticker.remove(raf);
-      lenis.destroy();
+      if (raf) gsap.ticker.remove(raf);
+      lenis?.destroy();
     };
   }, []);
 
   return (
-    <div ref={rootRef} className="min-h-screen bg-[#0A1120] text-[#F8FAFC]">
+    <div ref={rootRef} className="min-h-screen overflow-x-clip bg-[#0A1120] text-[#F8FAFC]">
       <Navbar />
       <main>
         <HeroSection />

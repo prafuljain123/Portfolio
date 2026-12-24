@@ -55,7 +55,7 @@ export function HeroSection() {
       <div className="relative z-10 mx-auto w-full max-w-7xl px-6 lg:px-10">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Editorial Typography Column */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <div className="hero-reveal mb-6 inline-flex items-center gap-2.5 rounded-full border border-slate-800 bg-slate-900/70 px-3.5 py-1.5 backdrop-blur-sm">
               <span className="h-2 w-2 rounded-full bg-sky-400" />
               <span className="font-mono text-xs tracking-wide text-slate-300">
@@ -67,7 +67,7 @@ export function HeroSection() {
               {PROFILE.name}
             </p>
 
-            <h1 className="hero-reveal mt-4 font-display text-5xl leading-[1.03] tracking-tight text-white sm:text-6xl lg:text-[4.5rem]">
+            <h1 className="hero-reveal mt-4 font-display text-4xl leading-[1.06] tracking-tight text-white sm:text-6xl lg:text-[4.5rem]">
               Turning data into{' '}
               <span className="italic text-sky-300">meaningful</span> decisions.
             </h1>
@@ -109,11 +109,11 @@ export function HeroSection() {
           </div>
 
           {/* Right Portrait Column */}
-          <div className="hero-photo-wrap relative lg:col-span-5">
+          <div className="hero-photo-wrap relative min-w-0 lg:col-span-5">
             <div className="relative mx-auto max-w-sm lg:ml-auto lg:mr-0 lg:max-w-[390px] xl:max-w-[420px]">
               {/* Architectural offset frame */}
               <div
-                className="pointer-events-none absolute -inset-3 rounded-3xl border border-sky-400/15"
+                className="pointer-events-none absolute inset-0 rounded-3xl border border-sky-400/15 sm:-inset-3"
                 aria-hidden="true"
               />
               <EditorialPhoto
@@ -130,7 +130,7 @@ export function HeroSection() {
         </div>
 
         {/* Scroll-down Indicator */}
-        <div className="mt-14 flex items-center justify-between border-t border-slate-800/60 pt-6">
+        <div className="mt-14 flex flex-col items-start justify-between gap-3 border-t border-slate-800/60 pt-6 sm:flex-row sm:items-center">
           <span className="font-mono text-xs uppercase tracking-widest text-slate-500">
             Noida, India · US Financial Services &amp; Wealth Management BI
           </span>

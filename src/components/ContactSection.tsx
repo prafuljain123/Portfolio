@@ -20,7 +20,7 @@ export function ContactSection() {
     <footer id="contact" className="relative border-t border-slate-800/80 bg-[#060B16] py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-sky-400">
               07 · Next Chapter
             </p>
@@ -70,7 +70,7 @@ export function ContactSection() {
             </div>
           </div>
 
-          <div className="space-y-4 rounded-3xl border border-slate-800/90 bg-[#0A1120] p-6 sm:p-8 lg:col-span-5">
+          <div className="min-w-0 space-y-4 rounded-3xl border border-slate-800/90 bg-[#0A1120] p-6 sm:p-8 lg:col-span-5">
             <h3 className="font-mono text-xs uppercase tracking-widest text-slate-400">
               Direct Channels
             </h3>
@@ -79,24 +79,24 @@ export function ContactSection() {
               href={PROFILE.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-between rounded-xl border border-slate-800 bg-[#0d1629] px-4 py-3.5 text-sm text-slate-200 transition-colors hover:border-sky-500/40 hover:text-white"
+              className="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-[#0d1629] px-4 py-3.5 text-sm text-slate-200 transition-colors hover:border-sky-500/40 hover:text-white"
             >
-              <span className="flex items-center gap-3">
+              <span className="flex shrink-0 items-center gap-3">
                 <Linkedin className="h-4 w-4 text-sky-400" />
                 LinkedIn Profile
               </span>
-              <span className="font-mono text-xs text-slate-400">praful-j-4612b5202</span>
+              <span className="truncate font-mono text-xs text-slate-400">praful-j-4612b5202</span>
             </a>
 
             <a
               href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}
-              className="flex items-center justify-between rounded-xl border border-slate-800 bg-[#0d1629] px-4 py-3.5 text-sm text-slate-200 transition-colors hover:border-sky-500/40 hover:text-white"
+              className="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-[#0d1629] px-4 py-3.5 text-sm text-slate-200 transition-colors hover:border-sky-500/40 hover:text-white"
             >
-              <span className="flex items-center gap-3">
+              <span className="flex shrink-0 items-center gap-3">
                 <Phone className="h-4 w-4 text-sky-400" />
                 Phone
               </span>
-              <span className="font-mono text-xs text-slate-400">{PROFILE.phone}</span>
+              <span className="truncate font-mono text-xs text-slate-400">{PROFILE.phone}</span>
             </a>
 
             {PROFILE.github && (

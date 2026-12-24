@@ -24,7 +24,7 @@ export function AboutSection() {
 
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Sticky Editorial Portrait */}
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <div className="mx-auto max-w-sm lg:sticky lg:top-28 lg:mx-0 lg:max-w-[390px]">
               <EditorialPhoto
                 src={ABOUT_PHOTO.src}
@@ -38,7 +38,7 @@ export function AboutSection() {
           </div>
 
           {/* Digital Magazine Copy Column */}
-          <div className="flex flex-col justify-between gap-10 lg:col-span-7">
+          <div className="flex min-w-0 flex-col justify-between gap-10 lg:col-span-7">
             <div className="reveal-up space-y-6">
               <p className="text-xl leading-relaxed text-slate-100 sm:text-2xl sm:leading-relaxed">
                 I am a Data Analyst and Analytics Engineer with 2.5 years of experience delivering BI reporting, SQL transformations, and Microsoft Fabric solutions for US financial services and wealth management workflows.
