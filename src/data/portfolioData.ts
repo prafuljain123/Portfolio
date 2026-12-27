@@ -91,7 +91,7 @@ export const PROFILE = {
   linkedin: 'https://www.linkedin.com/in/praful-j-4612b5202',
   linkedinDisplay: 'linkedin.com/in/praful-j-4612b5202',
   github: '',
-  resumePath: 'Resume/Praful_Jain_BI_Data_Analyst_Resume.pdf',
+  resumePath: 'Resume/Praful_Jain.pdf',
   resumeFileName: 'Praful_Jain_BI_Data_Analyst_Resume.pdf',
 };
 
