@@ -1,5 +1,10 @@
 import { Award, BookOpen, ExternalLink, GraduationCap, Quote, ShieldCheck } from 'lucide-react';
-import { ABOUT_PHILOSOPHY, ABOUT_PHOTO, EDUCATION } from '../data/portfolioData';
+import {
+  ABOUT_BIO,
+  ABOUT_PHOTO,
+  CORE_VALUE_PILLARS,
+  EDUCATION,
+} from '../data/portfolioData';
 import { EditorialPhoto } from './EditorialPhoto';
 
 export function AboutSection() {
@@ -9,14 +14,14 @@ export function AboutSection() {
         <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between lg:mb-14">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-sky-400">
-              01 · Editorial Profile
+              01 · About Me
             </p>
             <h2 className="mt-3 font-display text-3xl tracking-tight text-white sm:text-4xl lg:text-5xl">
-              Built on rigor, ownership, and <span className="italic text-sky-300">trust</span>.
+              Built on accuracy, ownership, and <span className="italic text-sky-300">business adoption</span>.
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-slate-400">
-            Analytics is only valuable when leadership can stake decisions on it without second-guessing the numbers.
+            Sitting at the intersection of business analysis and Microsoft Fabric delivery, turning complex financial data into reliable daily decisions.
           </p>
         </div>
 
@@ -37,37 +42,48 @@ export function AboutSection() {
             </div>
           </div>
 
-          {/* Digital Magazine Copy Column */}
+          {/* Professional Bio & Core Value Pillars */}
           <div className="flex min-w-0 flex-col justify-between gap-10 lg:col-span-7">
-            <div className="reveal-up space-y-6">
-              <p className="text-xl leading-relaxed text-slate-100 sm:text-2xl sm:leading-relaxed">
-                I am a Data Analyst and Analytics Engineer with 2.5+ years of experience delivering BI reporting, SQL transformations, and Microsoft Fabric solutions for US financial services and wealth management workflows.
-              </p>
-              <p className="text-base leading-relaxed text-slate-300">
-                From translating ambiguous stakeholder questions into conformed Star Schema models to building DirectLake semantic layers over 100M+ cumulative financial and operational records, my focus is end-to-end reliability. I work comfortably both independently and alongside data engineering teams to keep enterprise reporting accurate, governed, and fast.
-              </p>
+            <div className="reveal-up space-y-5">
+              {ABOUT_BIO.map((paragraph, idx) => (
+                <p
+                  key={idx}
+                  className={
+                    idx === 0
+                      ? 'text-xl leading-relaxed text-slate-100 sm:text-2xl sm:leading-relaxed'
+                      : 'text-base leading-relaxed text-slate-300'
+                  }
+                >
+                  {paragraph}
+                </p>
+              ))}
             </div>
 
-            {/* Philosophy Pillars */}
-            <div className="grid gap-5 sm:grid-cols-1">
-              {ABOUT_PHILOSOPHY.map((item, idx) => (
-                <div
-                  key={item.title}
-                  className="reveal-up rounded-2xl border border-slate-800/80 bg-[#0c1526]/80 p-6 transition-colors hover:border-sky-500/30"
-                >
-                  <div className="flex items-start gap-4">
-                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-sky-400/25 bg-sky-500/10 font-mono text-xs text-sky-300">
-                      0{idx + 1}
-                    </span>
-                    <div>
-                      <h3 className="text-base font-semibold text-white">{item.title}</h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
-                        {item.description}
-                      </p>
+            {/* Core Value Pillars (3 Visual Cards) */}
+            <div className="space-y-4">
+              <p className="font-mono text-xs uppercase tracking-widest text-sky-400">
+                Core Value Pillars
+              </p>
+              <div className="grid gap-4 sm:grid-cols-1">
+                {CORE_VALUE_PILLARS.map((item, idx) => (
+                  <div
+                    key={item.title}
+                    className="reveal-up rounded-2xl border border-slate-800/80 bg-[#0c1526]/80 p-6 transition-colors hover:border-sky-500/35"
+                  >
+                    <div className="flex items-start gap-4">
+                      <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-sky-400/25 bg-sky-500/10 font-mono text-xs text-sky-300">
+                        0{idx + 1}
+                      </span>
+                      <div>
+                        <h3 className="text-base font-semibold text-white">{item.title}</h3>
+                        <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
+                          {item.description}
+                        </p>
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
 
             {/* Education & Recognition Strip */}
@@ -95,14 +111,14 @@ export function AboutSection() {
                   <span className="font-mono text-xs uppercase tracking-widest">Recognition</span>
                 </div>
                 <p className="mt-3 text-base font-semibold text-white">
-                  2x “Pat on the Back” Award
+                  3x Client Appreciation &amp; 2x “Pat on the Back”
                 </p>
                 <p className="mt-1 text-sm text-slate-400">
-                  Hexaview Technologies — Awarded twice for BI solution ownership, DirectLake implementation, and dependable delivery.
+                  Recognized by US wealth management stakeholders (2025-2026) and twice at Hexaview Technologies for greenfield BI ownership and DirectLake delivery.
                 </p>
                 <div className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs text-sky-300">
                   <ShieldCheck className="h-3.5 w-3.5" />
-                  <span>5x Microsoft Certified</span>
+                  <span>5 Microsoft Certifications</span>
                 </div>
               </div>
             </div>
@@ -136,10 +152,10 @@ export function AboutSection() {
                   Peer Endorsement
                 </div>
                 <p className="mt-3 text-xs leading-relaxed text-slate-300">
-                  “Dependable, proactive, and always ready to take ownership across Microsoft Fabric, Power BI, and enterprise analytics.”
+                  “Dependable, proactive, and always ready to take end-to-end ownership across Microsoft Fabric, Power BI, and enterprise analytics. Bridges client requirements and Data Engineering seamlessly to deliver accurate, production-ready reporting on schedule.”
                 </p>
-                <p className="mt-2 font-mono text-[11px] text-slate-400">
-                  — Prateek Prakash Karan &amp; Taniya Tyagi · Hexaview Technologies
+                <p className="mt-3 font-mono text-[11px] text-slate-400">
+                  Delivery &amp; Engineering Colleagues · Hexaview Technologies
                 </p>
               </div>
             </div>

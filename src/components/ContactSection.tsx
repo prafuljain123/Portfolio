@@ -11,7 +11,6 @@ export function ContactSection() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Fallback: open mail client
       window.location.href = `mailto:${PROFILE.email}`;
     }
   };
@@ -22,14 +21,14 @@ export function ContactSection() {
         <div className="grid gap-10 sm:gap-12 lg:grid-cols-12 lg:items-end">
           <div className="min-w-0 lg:col-span-7">
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-sky-400">
-              07 · Next Chapter
+              08 · Next Chapter
             </p>
             <h2 className="mt-4 font-display text-3xl leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
               Let’s connect and build something{' '}
-              <span className="italic text-sky-300">meaningful</span>.
+              <span className="italic text-sky-300">impactful</span>.
             </h2>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-300 sm:mt-5 sm:text-base">
-              Open to Data Analyst, Analytics Engineer, and BI &amp; Microsoft Fabric roles where data accuracy, ownership, and executive clarity matter.
+              {PROFILE.availability}. Reach out for BI &amp; Data Analyst, Microsoft Fabric, Power BI, and Wealth Management analytics engagements.
             </p>
 
             <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
@@ -38,7 +37,7 @@ export function ContactSection() {
                 className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white transition-all hover:bg-blue-500 sm:w-auto"
               >
                 <Mail className="h-4 w-4" />
-                <span>Email Praful</span>
+                <span>Email Me</span>
               </a>
 
               <button
@@ -61,7 +60,7 @@ export function ContactSection() {
 
               <a
                 href={PROFILE.resumePath}
-                download="Praful_Jain_Resume.pdf"
+                download={PROFILE.resumeFileName}
                 className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900/90 px-5 py-3.5 text-sm font-medium text-slate-100 transition-colors hover:border-sky-400/60 sm:w-auto"
               >
                 <FileDown className="h-4 w-4 text-sky-400" />
@@ -85,7 +84,7 @@ export function ContactSection() {
                 <Linkedin className="h-4 w-4 text-sky-400" />
                 LinkedIn Profile
               </span>
-              <span className="truncate font-mono text-xs text-slate-400">praful-j-4612b5202</span>
+              <span className="truncate font-mono text-xs text-slate-400">{PROFILE.linkedinDisplay}</span>
             </a>
 
             <a
@@ -126,7 +125,7 @@ export function ContactSection() {
 
         <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-slate-800/70 pt-8 text-xs text-slate-500 sm:flex-row">
           <p>© {new Date().getFullYear()} Praful Jain. All rights reserved.</p>
-          <p className="font-mono">Data Analyst · SQL · Power BI · Microsoft Fabric</p>
+          <p className="font-mono">{PROFILE.headline}</p>
         </div>
       </div>
     </footer>

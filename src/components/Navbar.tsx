@@ -4,10 +4,11 @@ import { PROFILE } from '../data/portfolioData';
 
 const NAV_LINKS = [
   { label: 'About', href: '#about' },
-  { label: 'Expertise', href: '#expertise' },
   { label: 'Experience', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Certifications', href: '#certifications' },
+  { label: 'Case Studies', href: '#projects' },
+  { label: 'Skills', href: '#expertise' },
+  { label: 'Approach', href: '#approach' },
+  { label: 'Credentials', href: '#certifications' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -25,7 +26,6 @@ export function Navbar() {
       setScrollProgress(progress);
       setIsScrolled(scrollTop > 32);
 
-      // Scroll-spy: highlight the section currently in view
       const atBottom =
         window.innerHeight + scrollTop >= document.documentElement.scrollHeight - 40;
       if (atBottom) {
@@ -72,26 +72,26 @@ export function Navbar() {
           className="group flex items-center gap-3 text-slate-100 focus:outline-none"
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700/80 bg-slate-900/90 font-mono text-xs font-medium tracking-wider text-sky-400 transition-colors group-hover:border-sky-400/60">
-            PJ
+            {PROFILE.initials}
           </span>
           <div className="hidden sm:block">
             <span className="block text-sm font-semibold tracking-tight text-slate-100">
-              Praful Jain
+              {PROFILE.name}
             </span>
             <span className="block font-mono text-[10px] uppercase tracking-widest text-slate-400">
-              Data &amp; BI Engineering
+              BI &amp; Microsoft Fabric
             </span>
           </div>
         </a>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary Navigation">
+        <nav className="hidden items-center gap-5 lg:gap-7 md:flex" aria-label="Primary Navigation">
           {NAV_LINKS.map((item) => {
             const isActive = activeSection === item.href;
             return (
               <a
                 key={item.href}
                 href={item.href}
-                className={`relative py-1 text-sm font-medium transition-colors ${
+                className={`relative py-1 text-xs lg:text-sm font-medium transition-colors ${
                   isActive ? 'text-white' : 'text-slate-400 hover:text-slate-100'
                 }`}
               >
@@ -110,7 +110,7 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           <a
             href={PROFILE.resumePath}
-            download="Praful_Jain_Resume.pdf"
+            download={PROFILE.resumeFileName}
             className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900/80 px-3.5 py-2 text-xs font-medium text-slate-100 transition-all hover:border-sky-400/60 hover:bg-slate-800/90"
           >
             <FileDown className="h-3.5 w-3.5 text-sky-400" />

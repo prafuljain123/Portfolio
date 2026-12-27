@@ -1,5 +1,5 @@
 import { Printer, X } from 'lucide-react';
-import { CERTIFICATIONS, EDUCATION, EXPERIENCE, PROFILE } from '../data/portfolioData';
+import { ABOUT_BIO, CERTIFICATIONS, EDUCATION, EXPERIENCE, PROFILE } from '../data/portfolioData';
 
 interface ResumeModalProps {
   open: boolean;
@@ -15,16 +15,18 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="resume-modal-title"
+      data-lenis-prevent
       onClick={onClose}
     >
       <div
-        className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-slate-700 bg-[#0A1120] p-6 text-slate-100 shadow-2xl sm:p-10 print:max-h-none print:border-none print:bg-white print:text-black print:shadow-none"
+        data-lenis-prevent
+        className="max-h-[90vh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-3xl border border-slate-700 bg-[#0A1120] p-6 text-slate-100 shadow-2xl sm:p-10 print:max-h-none print:border-none print:bg-white print:text-black print:shadow-none"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-6 flex items-center justify-between border-b border-slate-800 pb-4 print:hidden">
           <div>
             <h2 id="resume-modal-title" className="text-lg font-semibold text-white">
-              Curriculum Vitae — {PROFILE.name}
+              Curriculum Vitae | {PROFILE.name}
             </h2>
             <p className="text-xs text-slate-400">
               Use Print / Save as PDF to download a clean copy anytime.
@@ -56,9 +58,9 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
             <h1 className="text-2xl font-bold tracking-tight text-white print:text-black">
               {PROFILE.name}
             </h1>
-            <p className="mt-1 font-medium text-sky-400 print:text-blue-700">{PROFILE.subTitle}</p>
+            <p className="mt-1 font-medium text-sky-400 print:text-blue-700">{PROFILE.headline}</p>
             <p className="mt-2 text-xs text-slate-400 print:text-slate-600">
-              {PROFILE.location} | {PROFILE.phone} | {PROFILE.email} | linkedin.com/in/praful-j-4612b5202
+              {PROFILE.location} | {PROFILE.phone} | {PROFILE.email} | {PROFILE.linkedinDisplay}
             </p>
           </div>
 
@@ -67,23 +69,29 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
               Professional Summary
             </h3>
             <p className="mt-2 leading-relaxed text-slate-300 print:text-slate-800">
-              {PROFILE.intro}
+              {ABOUT_BIO[0]} {PROFILE.subHeadline}
             </p>
           </div>
 
           <div>
             <h3 className="font-mono text-xs uppercase tracking-widest text-sky-400 print:text-blue-700">
-              Experience — {EXPERIENCE.company} ({EXPERIENCE.period})
+              Experience: {EXPERIENCE.company} ({EXPERIENCE.period})
             </h3>
             <p className="mt-1 font-semibold text-white print:text-black">{EXPERIENCE.role}</p>
-            <ul className="mt-2.5 list-disc space-y-1.5 pl-5 text-slate-300 print:text-slate-800">
-              {EXPERIENCE.pillars.map((p) => (
-                <li key={p.id}>
-                  <span className="font-medium text-white print:text-black">{p.title}:</span>{' '}
-                  {p.summary}
-                </li>
+            <div className="mt-2.5 space-y-3 text-slate-300 print:text-slate-800">
+              {EXPERIENCE.stages.map((stage) => (
+                <div key={stage.id}>
+                  <p className="font-medium text-white print:text-black">
+                    {stage.title} ({stage.period})
+                  </p>
+                  <ul className="mt-1 list-disc space-y-1 pl-5">
+                    {stage.highlights.map((h) => (
+                      <li key={h}>{h}</li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
 
           <div>
@@ -96,7 +104,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                   <span className="font-mono font-semibold text-white print:text-black">
                     {c.code}
                   </span>{' '}
-                  — {c.title.replace('Microsoft Certified: ', '')}
+                  : {c.title.replace('Microsoft Certified: ', '')}
                 </li>
               ))}
             </ul>

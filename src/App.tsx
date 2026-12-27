@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { AboutSection } from './components/AboutSection';
+import { ApproachSection } from './components/ApproachSection';
 import { CertificationsSection } from './components/CertificationsSection';
 import { ContactSection } from './components/ContactSection';
 import { ExperienceSection } from './components/ExperienceSection';
@@ -27,6 +28,8 @@ export function App() {
           duration: 1.15,
           easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
           smoothWheel: true,
+          allowNestedScroll: true,
+          prevent: (node) => Boolean(node.closest('[role="dialog"], [data-lenis-prevent]')),
         })
       : null;
 
@@ -136,10 +139,11 @@ export function App() {
       <main>
         <HeroSection />
         <AboutSection />
-        <SkillsSection />
         <ExperienceSection />
-        <PhotographyStorySection />
         <ProjectShowcaseSection />
+        <SkillsSection />
+        <ApproachSection />
+        <PhotographyStorySection />
         <CertificationsSection />
       </main>
       <ContactSection />

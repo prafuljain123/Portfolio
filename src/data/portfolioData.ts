@@ -1,41 +1,54 @@
-export interface SkillGroup {
+export interface SkillCategory {
   id: string;
   category: string;
-  tagline: string;
-  skills: {
-    name: string;
-    context: string;
-  }[];
+  tier: 'core' | 'supporting';
+  summary: string;
+  items: string[];
 }
 
-export interface ExperienceItem {
+export interface CareerStage {
   id: string;
-  pillar: string;
+  stageLabel: string;
   title: string;
-  summary: string;
+  period: string;
+  teamContext?: string;
+  highlights: string[];
   tags: string[];
+  isCurrent?: boolean;
 }
 
 export interface ProjectCaseStudy {
   id: string;
   code: string;
   title: string;
-  subtitle: string;
-  category: string;
-  overview: string;
+  domain: string;
+  role: string;
   businessProblem: string;
-  analyticalApproach: string[];
-  stack: string[];
-  verifiedResult: string;
-  visualType: 'aum-dashboard' | 'medallion-fabric' | 'mcp-agent' | 'reconciliation';
-  sanitizedNote: string;
+  technicalApproach: string[];
+  myOwnership: string;
+  businessImpact: string;
+  techStack: string[];
+  visualType:
+    | 'enterprise-fabric'
+    | 'translytical-udf'
+    | 'sql-dax-reconciliation'
+    | 'governance-automation'
+    | 'pipeline-data-agent';
+  featured?: boolean;
+}
+
+export interface ApproachStep {
+  step: string;
+  title: string;
+  description: string;
+  deliverables: string[];
 }
 
 export interface Certification {
   code: string;
   title: string;
   issuer: string;
-  category: 'Fabric' | 'BI' | 'Cloud' | 'Platform';
+  category: 'BI' | 'Fabric' | 'Platform' | 'Cloud';
   description: string;
   verifyUrl: string;
   imageSrc: string;
@@ -43,6 +56,14 @@ export interface Certification {
   certNumber: string;
   earnedDate: string;
   expirationDate: string;
+}
+
+export interface AwardItem {
+  id: string;
+  badge: string;
+  title: string;
+  period: string;
+  description: string;
 }
 
 export interface PhotoSlot {
@@ -58,273 +79,380 @@ export interface PhotoSlot {
 export const PROFILE = {
   name: 'Praful Jain',
   initials: 'PJ',
-  headline: 'Turning data into meaningful decisions.',
-  title: 'Data Analyst | SQL | Power BI | Microsoft Fabric',
-  subTitle: 'BI & Analytics Engineering · 5x Microsoft Certified',
-  intro:
-    'Data Analyst & Analytics Engineer with 2.5+ years of enterprise experience building governed semantic models, SQL transformations, and executive Power BI reporting for US financial services and wealth management.',
+  headline: 'BI & Data Analyst | Power BI, Microsoft Fabric & SQL',
+  subHeadline:
+    'Building enterprise reporting layers, DirectLake semantic models, and automated analytics workflows for US wealth management and financial services clients.',
   location: 'Noida, India',
+  availability:
+    'Open to Consulting, Wealth Management & BFSI Roles (Remote / Hybrid / Onsite across India)',
   email: 'prafuljain303@gmail.com',
   phone: '+91 6395455253',
+  // Update to custom LinkedIn slug once updated
   linkedin: 'https://www.linkedin.com/in/praful-j-4612b5202',
-  github: '', // Add GitHub URL when provided
-  resumePath: 'Resume/Praful%20Jain.pdf',
+  linkedinDisplay: 'linkedin.com/in/praful-j-4612b5202',
+  github: '',
+  resumePath: 'Resume/Praful_Jain_BI_Data_Analyst_Resume.pdf',
+  resumeFileName: 'Praful_Jain_BI_Data_Analyst_Resume.pdf',
 };
 
 export const KEY_FACTS = [
-  { value: '2.5+ Yrs', label: 'Enterprise Data & BI Experience' },
-  { value: '100M+', label: 'Financial & Operational Records Modeled' },
-  { value: '~30%', label: 'Faster Ingestion via Medallion Optimization' },
-  { value: '5x', label: 'Microsoft Certified (Fabric, BI, Azure)' },
-];
-
-export const ABOUT_PHILOSOPHY = [
   {
-    title: 'Ownership & Accountability',
-    description:
-      'Taking analytical deliverables from initial stakeholder discovery through data modeling, reconciliation, and final executive sign-off—without handoff gaps.',
+    value: '2.5 Years',
+    label: 'US Wealth Management & Financial Services BI Experience',
   },
   {
-    title: 'Data Accuracy First',
-    description:
-      'In financial services and wealth management, a single misaligned KPI erodes trust. Rigorous variance checks, reconciliation, and root-cause analysis precede every release.',
+    value: '~250 Daily Users',
+    label: 'Active Business Consumers on Automated Fabric Dashboards',
   },
   {
-    title: 'Dependable Delivery',
-    description:
-      'Partnering seamlessly across Data Engineering, Architecture, and US business stakeholders to ship scalable, governed reporting on schedule.',
+    value: '1 Week to Daily',
+    label: 'Reporting Turnaround Cut from Manual Excel to Automated BI',
+  },
+  {
+    value: '5 Microsoft Certifications',
+    label: 'Including PL-300, DP-600 & DP-700',
   },
 ];
 
-export const SKILL_GROUPS: SkillGroup[] = [
+export const ABOUT_BIO = [
+  'I am a BI & Data Analyst with 2.5 years of hands-on experience at Hexaview Technologies, specializing in Power BI, Microsoft Fabric, SQL data reconciliation, and dimensional modeling for US wealth management clients.',
+  'Over the past 2.5 years, I have progressed from building foundational SQL and Power BI skills as a fresher to taking end-to-end ownership of the BI module on a greenfield Microsoft Fabric engagement. My work sits at the intersection of business analysis and technical BI delivery: I lead client discovery calls, author BRDs and KPI business rules from scratch, design Gold-layer Star Schema tables with Data Engineers, build DirectLake semantic models, and solve reporting limitations through modern Fabric automation.',
+  'I focus on accuracy, clean modeling, and real business adoption rather than just building visual dashboards. Whether it is tracing dropped adjustment transactions in multi-source holdings data, implementing Entra ID-based access governance, or automating quarter-end Excel invoicing through Fabric User Data Functions, I take ownership of turning complex financial data into reliable daily decisions.',
+];
+
+export const CORE_VALUE_PILLARS = [
   {
-    id: 'data-analysis',
-    category: 'Data Analysis',
-    tagline: 'High-volume querying, transformation & root-cause investigation',
-    skills: [
-      { name: 'SQL (T-SQL / BigQuery)', context: 'Complex joins, window functions, stored procedures, indexing & query tuning across 100M+ records' },
-      { name: 'Python', context: 'Exploratory data analysis, automation scripts, and API data extraction' },
-      { name: 'PySpark', context: 'Distributed data transformations in Microsoft Fabric Lakehouse notebooks' },
-      { name: 'Variance & Root-Cause Analysis', context: 'Investigating financial discrepancies across source-to-report pipelines' },
-    ],
+    title: 'End-to-End BI Ownership',
+    description:
+      'From requirement gathering and BRD authoring to Star Schema modeling, DAX development, UAT validation, and stakeholder demos.',
   },
   {
-    id: 'business-intelligence',
-    category: 'Business Intelligence',
-    tagline: 'Executive decision systems & governed KPI layers',
-    skills: [
-      { name: 'Power BI', context: 'End-to-end executive & operational reporting for US wealth management' },
-      { name: 'DAX', context: 'Time intelligence, AUM/AUA calculations, dynamic measures & calculation groups' },
-      { name: 'Power Query (M)', context: 'Structured ingestion, custom functions, and query folding optimization' },
-      { name: 'KPI & Financial Reporting', context: 'Portfolio classifications, sales pipeline metrics, treasury cash flows & liquidity' },
-    ],
+    title: 'Modern Microsoft Fabric Architecture',
+    description:
+      'Practical production experience across DirectLake semantic models, Fabric Data Warehouse, Data Factory refresh orchestration, and Translytical Task Flows (UDFs).',
   },
   {
-    id: 'data-platforms',
-    category: 'Data Platforms',
-    tagline: 'Unified lakehouse architecture & modern cloud analytics',
-    skills: [
-      { name: 'Microsoft Fabric', context: 'End-to-end analytics engineering across OneLake, Lakehouse & Warehouse' },
-      { name: 'DirectLake', context: 'High-speed semantic models directly over OneLake Delta tables without scheduled refresh bottlenecks' },
-      { name: 'Data Factory & Dataflows Gen2', context: 'Orchestrated CRM/API ingestion and Medallion transformation workflows' },
-      { name: 'Fabric Data Agents & MCP', context: 'AI-enabled natural-language querying over governed semantic models' },
-      { name: 'SQL Server & Google BigQuery', context: 'Enterprise relational warehousing and analytical SQL workloads' },
-    ],
-  },
-  {
-    id: 'data-modeling',
-    category: 'Data Modeling',
-    tagline: 'Scalable schemas built for analytical clarity and speed',
-    skills: [
-      { name: 'Star Schema Modeling', context: 'Conformed dimensions and fact tables eliminating ambiguity in financial KPIs' },
-      { name: 'Semantic Modeling', context: 'Single-source-of-truth enterprise models supporting self-service BI' },
-      { name: 'Medallion Architecture', context: 'Bronze, Silver, and Gold layered pipelines for clean, auditable lineage' },
-      { name: 'ETL / ELT & REST APIs', context: 'Automated CRM and third-party financial API integration' },
-    ],
-  },
-  {
-    id: 'data-quality',
-    category: 'Data Quality & Governance',
-    tagline: 'Trustworthy, secure, and audit-ready enterprise analytics',
-    skills: [
-      { name: 'Validation & Reconciliation', context: 'Pre-release automated checks comparing source ledgers to reporting layers' },
-      { name: 'Dynamic Row-Level Security (RLS)', context: 'Role-driven data isolation across wealth advisors and regional teams' },
-      { name: 'Item-Level Permissions', context: 'Granular workspace governance across Fabric & Power BI' },
-      { name: 'Git & Version Control', context: 'Structured deployment and collaborative analytics engineering' },
-    ],
+    title: 'US Wealth Management Domain Depth',
+    description:
+      'Working knowledge of multi-custodian wealth data (Black Diamond Wealth & Trust, Charles Schwab, Tamarac, Salentica CRM) and financial KPIs (AUM/AUA, BMV/EMV, Flows, ADV Compliance, Custody Audit).',
   },
 ];
 
 export const EXPERIENCE = {
   company: 'Hexaview Technologies',
-  role: 'Data Analyst / Analytics Engineer',
   location: 'Noida, India',
-  period: 'Jun 2024 – Present',
-  recognition: '2x "Pat on the Back" Award Winner for BI ownership, DirectLake implementation & delivery excellence',
-  pillars: [
+  role: 'Data Analyst (BI & Microsoft Fabric)',
+  period: 'Jun 2024 - Present',
+  recognitionSummary:
+    '3x Formal Client Appreciation Emails & 2x "Pat on the Back" Award Winner for greenfield BI ownership, DirectLake implementation, and delivery quality',
+  stages: [
     {
-      id: 'requirements',
-      pillar: '01 · Ownership',
-      title: 'BI Requirement Gathering & Stakeholder Delivery',
-      summary:
-        'Independently owned requirement discovery, solution architecture, and recurring/ad-hoc dashboard delivery for US financial services and wealth management stakeholders.',
-      tags: ['US Wealth Management', 'Solution Design', 'Executive BI'],
+      id: 'stage-3',
+      stageLabel: 'Stage 3 · Current',
+      title: 'Greenfield BI Module Owner',
+      period: 'Jun 2025 - Present',
+      isCurrent: true,
+      teamContext:
+        'Sole BI developer & owner alongside 1 Data Engineering Tech Lead, 1 Solution Architect, 3 Data Engineers, 1 QA, and 1 DevOps engineer',
+      highlights: [
+        'Selected as the sole BI developer and owner on a greenfield US wealth management modernization project.',
+        'Led client calls, gathered reporting requirements, authored BRDs and per-dashboard KPI Business Rules documents, and ran iterative solution demos.',
+        'Defined Gold-layer Star Schema architecture, table grain, primary/composite keys, and DirectLake semantic models unifying a 10-year historical dataset (2017-2026) from 5 wealth platforms for ~250 daily active users.',
+        'Delivered Translytical invoice automation (Fabric UDFs + Graph API), Entra ID centralized RLS governance, reporting-layer refresh pipelines, and a UAT Fabric Data Agent POC.',
+        'Earned 3 formal client appreciation emails for delivery ownership and solution quality.',
+      ],
+      tags: ['Sole BI Owner', 'Microsoft Fabric', 'DirectLake', 'Fabric UDFs', 'Entra ID RLS'],
     },
     {
-      id: 'modeling',
-      pillar: '02 · Scale',
-      title: 'Star Schema Modeling & SQL Optimization (100M+ Records)',
-      summary:
-        'Designed Star Schema models and analytical datasets using SQL, stored procedures, views, DAX, and Power Query (M) across 100M+ cumulative financial and operational records.',
-      tags: ['Star Schema', 'SQL Optimization', 'DAX', 'Power Query (M)'],
+      id: 'stage-2',
+      stageLabel: 'Stage 2',
+      title: 'US Wealth Management BI Developer',
+      period: 'Dec 2024 - May 2025',
+      teamContext:
+        'Client-side delivery alongside a senior BI specialist (4-5 YOE) on US wealth reporting engagements',
+      highlights: [
+        'Worked client-side alongside a senior BI specialist (4-5 YOE) on US wealth reporting engagements.',
+        'Co-developed production Power BI dashboards covering AUM Reporting, Flows, ADV Compliance, and Custody Audit.',
+        'Built strong depth in Star and Snowflake schema modeling, financial data behavior, and direct US client communication; received client appreciation for delivery quality.',
+      ],
+      tags: ['AUM & Flows', 'ADV Compliance', 'Custody Audit', 'Star & Snowflake Schema'],
     },
     {
-      id: 'fabric',
-      pillar: '03 · Architecture',
-      title: 'Microsoft Fabric, DirectLake & Medallion Pipelines',
-      summary:
-        'Developed DirectLake semantic models over OneLake Delta tables and collaborated with Data Engineering on CRM/API ingestion and Bronze-Silver-Gold workflows—contributing to ~30% faster data ingestion.',
-      tags: ['Microsoft Fabric', 'DirectLake', 'OneLake', 'Medallion'],
+      id: 'stage-1',
+      stageLabel: 'Stage 1',
+      title: 'Onboarding & Analytics Foundation',
+      period: 'Jun 2024 - Nov 2024',
+      teamContext: 'Foundational training and live project shadowing',
+      highlights: [
+        'Joined as a fresher, strengthened core SQL and Power BI fundamentals, and shadowed a senior engineer on live project deliverables before transitioning to independent client-facing work.',
+      ],
+      tags: ['SQL Fundamentals', 'Power BI & DAX', 'Live Project Shadowing'],
     },
-    {
-      id: 'quality',
-      pillar: '04 · Trust',
-      title: 'Financial Reconciliation & Dynamic Governance (250+ Users)',
-      summary:
-        'Executed data validation, variance checks, and root-cause analysis on AUM/AUA, treasury cash flows, and liquidity KPIs while enforcing Dynamic Row-Level Security (RLS) and item-level permissions for 250+ business users.',
-      tags: ['Data Reconciliation', 'Dynamic RLS', '250+ Users'],
-    },
-    {
-      id: 'ai',
-      pillar: '05 · Innovation',
-      title: 'AI-Enabled Analytics via Fabric Data Agents & MCP',
-      summary:
-        'Initiated a Microsoft Fabric Data Agents proof of concept and independently deployed an MCP-server-based production solution enabling natural-language querying over governed semantic models.',
-      tags: ['Fabric Data Agents', 'MCP Server', 'Governed AI'],
-    },
-  ] as ExperienceItem[],
+  ] as CareerStage[],
 };
+
+export const CASE_STUDIES_NOTE =
+  'Note: To respect client NDA and data privacy policies, client names are anonymized and proprietary financial figures are excluded.';
 
 export const PROJECTS: ProjectCaseStudy[] = [
   {
-    id: 'wealth-aum-suite',
+    id: 'enterprise-wealth-modernization',
     code: 'CASE STUDY 01',
-    title: 'Wealth Management AUM/AUA & Treasury BI Suite',
-    subtitle: 'Enterprise Power BI & Star Schema Reporting for US Financial Services',
-    category: 'Business Intelligence & Financial Analytics',
-    overview:
-      'Designed and delivered a governed Power BI reporting suite tracking Assets Under Management (AUM), Assets Under Administration (AUA), portfolio classifications, sales pipeline velocity, treasury cash flows, and liquidity indicators.',
+    title: 'Enterprise Wealth Reporting Modernization (5 Sources to Microsoft Fabric)',
+    domain: 'US Wealth Management',
+    role: 'Sole BI Owner',
+    featured: true,
     businessProblem:
-      'US wealth management stakeholders relied on fragmented extracts and inconsistent KPI definitions across advisory, sales, and treasury teams, slowing executive decision-making.',
-    analyticalApproach: [
-      'Conducted stakeholder discovery to standardize AUM/AUA, net new assets, and liquidity KPI definitions.',
-      'Built conformed Star Schema semantic models in SQL and Power BI with optimized DAX calculation groups.',
-      'Configured Dynamic Row-Level Security (RLS) so advisors and leadership view only authorized client portfolios.',
+      'A US wealth management firm relied on fragmented manual Excel workflows across multiple custodial and CRM systems. Generating a single standardized number took up to 1 week of manual effort with no guarantee of cross-source accuracy.',
+    technicalApproach: [
+      'Consolidated a 10-year historical financial dataset (2017-2026) from 5 platforms: Black Diamond Wealth, Black Diamond Trust, Charles Schwab, Tamarac, and Salentica CRM.',
+      'Designed centralized, reusable Gold-layer dimensions (dim_account, dim_security, dim_date, dim_opportunity) and purpose-built fact tables: monthly aggregated facts for AUM/AUA performance and daily snapshot facts for Asset Classification.',
+      'Connected Gold Warehouse tables to DirectLake semantic models to achieve near-Import query responsiveness across 10 years of historical data without heavy scheduled refresh overhead.',
+      'Delivered 4 core dashboards: AUM/AUA Performance, Asset Classification (Daily Snapshot), Sales Pipeline (Discovery, Proposal, Closing, Won), and Data Source Monitoring (tracking daily Fabric ingestion pipelines).',
     ],
-    stack: ['Power BI', 'DAX', 'SQL Server', 'Power Query (M)', 'Star Schema', 'Dynamic RLS'],
-    verifiedResult:
-      'Delivered unified executive reporting with consistent KPI definitions and governed role-based access across enterprise workspaces.',
-    visualType: 'aum-dashboard',
-    sanitizedNote: 'Sanitized synthetic figures shown for public demonstration.',
+    myOwnership:
+      'Led client requirement calls, designed the reporting-layer data model and keys, guided Data Engineers on Gold table structure, built all semantic models/DAX/dashboards, and managed daily reporting refresh pipelines.',
+    businessImpact:
+      'Replaced ~1-week manual Excel compilation with automated daily dashboards serving ~250 daily active users; received 3 formal client appreciation emails.',
+    techStack: [
+      'Microsoft Fabric',
+      'DirectLake',
+      'Fabric Data Warehouse',
+      'Power BI',
+      'DAX',
+      'Star Schema',
+      'Fabric Data Factory Pipelines',
+    ],
+    visualType: 'enterprise-fabric',
   },
   {
-    id: 'fabric-directlake',
+    id: 'translytical-invoice-automation',
     code: 'CASE STUDY 02',
-    title: 'Microsoft Fabric DirectLake & Medallion Lakehouse',
-    subtitle: 'Zero-Import Semantic Layer over 100M+ Financial & Operational Records',
-    category: 'Analytics Engineering & Microsoft Fabric',
-    overview:
-      'Architected DirectLake semantic models directly on OneLake Delta tables, integrated with Bronze-Silver-Gold Medallion pipelines in Fabric Data Factory and Lakehouse.',
+    title: 'Translytical Invoice Export Automation (Fabric UDFs & Microsoft Graph API)',
+    domain: 'Enterprise BI Automation',
+    role: 'End-to-End Owner',
     businessProblem:
-      'Scheduled Power BI dataset imports over growing 100M+ record tables created refresh latency and operational bottlenecks during peak financial reporting windows.',
-    analyticalApproach: [
-      'Partnered with Data Engineering on CRM/API ingestion into Bronze, Silver, and Gold Delta layers.',
-      'Replaced heavy import-mode schedules with DirectLake semantic models reading OneLake Delta tables directly.',
-      'Tuned SQL transformations, stored procedures, and indexing for fast downstream query execution.',
+      'Client users needed formatted, relationship-specific Excel invoices directly from Power BI. Native Power BI export only supports raw per-visual data and cannot produce formatted multi-section invoices or scheduled quarter-end distributions.',
+    technicalApproach: [
+      'Built a Microsoft Fabric Translytical Task Flow triggered via a custom button inside the Power BI report.',
+      'Configured active report filters to pass dynamically as parameters into a Fabric User Data Function (UDF) referencing the Gold semantic model ID.',
+      'Generated structured Excel invoices and automated email delivery to business users via Microsoft Graph API.',
+      'Integrated the UDF into a Fabric Data Factory Pipeline to automate scheduled quarter-end batch invoicing alongside on-demand user triggers.',
     ],
-    stack: ['Microsoft Fabric', 'OneLake', 'DirectLake', 'Data Factory', 'PySpark', 'SQL'],
-    verifiedResult:
-      'Reduced reliance on scheduled dataset refreshes; team-level Medallion & pipeline optimizations contributed to ~30% faster data ingestion.',
-    visualType: 'medallion-fabric',
-    sanitizedNote: 'Architecture & throughput metrics reflect verified production patterns.',
+    myOwnership:
+      'Owned the complete workflow design, Power BI parameter-to-UDF integration, Graph API email setup, and quarter-end pipeline scheduling.',
+    businessImpact:
+      'Eliminated a major Power BI native limitation, giving users both one-click on-demand formatted exports and zero-touch quarter-end invoice distribution.',
+    techStack: [
+      'Microsoft Fabric Translytical Task Flows',
+      'User Data Functions (UDFs)',
+      'Semantic Model Integration',
+      'Microsoft Graph API',
+      'Fabric Pipelines',
+      'Power BI',
+    ],
+    visualType: 'translytical-udf',
   },
   {
-    id: 'fabric-data-agents-mcp',
+    id: 'financial-sql-reconciliation-dax',
     code: 'CASE STUDY 03',
-    title: 'Governed Natural-Language Analytics via Fabric Data Agents',
-    subtitle: 'MCP-Server Deployment Over Certified Semantic Models',
-    category: 'AI-Enabled Analytics & Governance',
-    overview:
-      'Initiated a Microsoft Fabric Data Agents proof of concept and deployed a production solution using an MCP-server-based approach for natural-language querying.',
+    title: 'Financial SQL Reconciliation & Semi-Additive DAX Modeling',
+    domain: 'Financial Data Quality & Analytics',
+    role: 'SQL & DAX Developer',
     businessProblem:
-      'Business users needed fast answers to ad-hoc analytical questions without writing SQL or waiting on custom report cycles, while maintaining strict enterprise governance.',
-    analyticalApproach: [
-      'Anchored the AI agent strictly to governed Fabric semantic models rather than raw, unverified tables.',
-      'Integrated an MCP-server-based bridge to expose curated measures, dimensions, and business definitions.',
-      'Validated query accuracy against established DAX and SQL benchmarks before production rollout.',
+      'Multi-source wealth holdings and transaction tables contained discrepancies where adjustment transactions were missing from the primary holdings base table, causing dropped records and inaccurate AUM/AUA rollups. Additionally, financial balances (BMV/EMV) cannot be summed across dates like standard transactions.',
+    technicalApproach: [
+      'Built AUM/AUA analytical SQL queries from scratch using CTEs and LAG() window functions to derive monthly Beginning Market Value (BMV) from prior-month Ending Market Value (EMV).',
+      'Performed Root-Cause Analysis (RCA) on holdings vs. transactions mismatches and restructured the join logic using FULL OUTER JOIN so adjustment transactions were captured instead of dropped, followed by direct client data validation.',
+      'Authored semi-additive DAX measures ensuring BMV evaluates at period start, EMV evaluates at period end (e.g., Jan for BMV and Jun for EMV on a Jan-Jun selection), while fees, contributions, and withdrawals sum cleanly across the selected period.',
+      'Implemented Field Parameters for dynamic matrix column/hierarchy selection and dynamic AUM vs. AUA toggling.',
     ],
-    stack: ['Fabric Data Agents', 'MCP Server', 'Semantic Models', 'Microsoft Fabric', 'DAX'],
-    verifiedResult:
-      'Enabled governed, natural-language self-service analytics while preserving single-source-of-truth metric definitions.',
-    visualType: 'mcp-agent',
-    sanitizedNote: 'Sanitized query flow shown for architectural illustration.',
+    myOwnership:
+      'Authored the SQL reconciliation queries from scratch, executed RCA on dropped adjustment transactions with direct client validation, and built all semi-additive DAX measures and Field Parameters.',
+    businessImpact:
+      'Restored trust in portfolio performance numbers across historical periods and gave analysts flexible self-service slicing without multiplying report pages.',
+    techStack: [
+      'SQL / T-SQL (CTEs, Window Functions, Joins)',
+      'Data Reconciliation',
+      'RCA',
+      'Power BI',
+      'DAX',
+      'Field Parameters',
+    ],
+    visualType: 'sql-dax-reconciliation',
   },
   {
-    id: 'financial-reconciliation',
+    id: 'entra-rls-sharepoint-automation',
     code: 'CASE STUDY 04',
-    title: 'Financial Data Validation & Reconciliation Framework',
-    subtitle: 'Automated Variance Detection & Root-Cause Diagnostics',
-    category: 'Data Quality & Financial Controls',
-    overview:
-      'Built SQL-driven validation, reconciliation, and variance check workflows across large financial datasets to catch upstream discrepancies prior to executive release.',
+    title: 'Enterprise Access Governance (Entra ID RLS) & SharePoint Alert Automation',
+    domain: 'BI Governance & Operational Efficiency',
+    role: 'Sole Implementer',
     businessProblem:
-      'Multi-source CRM and financial feeds occasionally introduced timing mismatches and schema drift that risked inaccurate downstream KPI reporting.',
-    analyticalApproach: [
-      'Authored automated SQL reconciliation checks comparing Bronze/Silver ingestion counts and ledger totals against Gold reporting tables.',
-      'Implemented root-cause variance views to isolate missing records, duplicate keys, or FX/classification mismatches.',
-      'Established pre-release validation sign-off gates for recurring reporting cycles.',
+      'Two operational bottlenecks slowed delivery: (1) managing traditional user-mapping RLS tables required manual updates every time an employee joined or changed regions, and (2) clients uploaded mapping files and requirements into nested SharePoint subfolders, forcing the team to check folders manually.',
+    technicalApproach: [
+      'Configured centralized role-based Static Row-Level Security (RLS) on semantic models mapped directly to Microsoft Entra ID Security Groups (by region), plus dedicated security groups for item-level / per-report workspace permissions.',
+      'Self-initiated a Power Automate workflow monitoring client SharePoint directories that triggers instant Microsoft Teams notifications displaying the uploader’s name, filename, and exact full folder path.',
     ],
-    stack: ['SQL', 'Stored Procedures', 'Power Query (M)', 'Data Validation', 'Root-Cause Analysis'],
-    verifiedResult:
-      'Caught discrepancies before report release, maintaining dependable, audit-ready financial KPIs.',
-    visualType: 'reconciliation',
-    sanitizedNote: 'Synthetic reconciliation matrix shown for demonstration.',
+    myOwnership:
+      'Designed and implemented the Entra ID security group governance architecture across RLS and workspace item-level permissions, and independently built the SharePoint-to-Teams Power Automate alert system.',
+    businessImpact:
+      'Simplified enterprise access governance for ~250 daily users through a single IAM control point and eliminated manual SharePoint tracking overhead across the delivery team.',
+    techStack: [
+      'Microsoft Entra ID Security Groups',
+      'Power BI / Fabric RLS',
+      'Item-Level Governance',
+      'Power Automate',
+      'SharePoint',
+      'Microsoft Teams',
+    ],
+    visualType: 'governance-automation',
+  },
+  {
+    id: 'pipeline-optimization-data-agent',
+    code: 'CASE STUDY 05',
+    title: 'Cross-Team Pipeline Optimization & Conversational Analytics POC (Fabric Data Agent)',
+    domain: 'Performance Tuning & AI-Enabled BI',
+    role: 'BI Lead & POC Builder',
+    businessProblem:
+      'Daily multi-source Fabric ingestion pipelines had long execution windows, and business stakeholders wanted to explore asking natural-language questions over governed financial metrics.',
+    technicalApproach: [
+      'Pipeline Optimization: Collaborated with the Data Engineering team to propose grouping dimensions and facts for parallel execution inside daily Fabric Data Factory pipelines. The team validated and rolled out the design, contributing to an ~30% reduction in daily pipeline runtime.',
+      'Fabric Data Agent (UAT POC): Built a governed proof-of-concept Microsoft Fabric Data Agent in the UAT environment connected to the production-grade semantic model, configured with business prompts, synonyms, and sample query guidance, integrated with M365 via native MCP endpoint for natural-language Q&A.',
+    ],
+    myOwnership:
+      'Proposed the parallel dimension/fact pipeline grouping optimization to Data Engineering and built/configured the UAT Fabric Data Agent POC with business prompts, synonyms, and M365 native MCP integration.',
+    businessImpact:
+      'Pipeline runtime improvement is live in production; the Fabric Data Agent POC has been demoed to client stakeholders in UAT with ongoing accuracy tuning before production sign-off.',
+    techStack: [
+      'Microsoft Fabric Data Factory',
+      'Fabric Data Agents (UAT POC)',
+      'Native MCP / M365 Integration',
+      'Semantic Modeling',
+    ],
+    visualType: 'pipeline-data-agent',
+  },
+];
+
+export const SKILL_CATEGORIES: SkillCategory[] = [
+  {
+    id: 'bi-modeling',
+    category: 'BI & Semantic Modeling',
+    tier: 'core',
+    summary: 'Production semantic models, financial DAX & dimensional schemas',
+    items: [
+      'Power BI',
+      'DAX (Semi-Additive Measures, Time Intelligence, Field Parameters)',
+      'Power Query (M)',
+      'Star & Snowflake Schema',
+      'DirectLake Semantic Models',
+    ],
+  },
+  {
+    id: 'fabric-automation',
+    category: 'Microsoft Fabric & Automation',
+    tier: 'core',
+    summary: 'Unified OneLake storage, refresh pipelines & Translytical UDFs',
+    items: [
+      'OneLake',
+      'Fabric Data Warehouse & Lakehouse',
+      'Fabric Data Factory Pipelines',
+      'Translytical Task Flows',
+      'User Data Functions (UDFs)',
+      'Power Automate',
+      'Microsoft Graph API',
+    ],
+  },
+  {
+    id: 'sql-analysis',
+    category: 'SQL & Data Analysis',
+    tier: 'core',
+    summary: 'Multi-source reconciliation, window analytics & root-cause verification',
+    items: [
+      'SQL / T-SQL (CTEs, Window Functions, Multi-Table Joins, Aggregations)',
+      'Data Reconciliation',
+      'Root-Cause Analysis (RCA)',
+      'Exploratory Data Analysis (EDA)',
+    ],
+  },
+  {
+    id: 'governance-ba',
+    category: 'Governance & Business Analysis',
+    tier: 'core',
+    summary: 'Client discovery, documentation, security governance & UAT sign-off',
+    items: [
+      'Entra ID Security Groups (Role-Based RLS & Item-Level Access)',
+      'BRD Authoring',
+      'KPI Definition & Business Rules Documentation',
+      'UAT Validation',
+      'Stakeholder Demos',
+    ],
+  },
+  {
+    id: 'domain-platforms',
+    category: 'Domain & Financial Platforms',
+    tier: 'core',
+    summary: 'Multi-custodian wealth data & financial reporting KPIs',
+    items: [
+      'US Wealth Management (AUM/AUA, Flows, ADV Compliance, Custody Audit)',
+      'Black Diamond (Wealth & Trust)',
+      'Charles Schwab',
+      'Tamarac',
+      'Salentica CRM',
+    ],
+  },
+  {
+    id: 'ai-collaborative',
+    category: 'AI & Collaborative Exposure',
+    tier: 'supporting',
+    summary: 'UAT AI proof-of-concepts, cross-team Medallion collaboration & estimation',
+    items: [
+      'Fabric Data Agents (UAT POC / M365 Native MCP)',
+      'AI-Assisted Development Workflows (Claude Code with strict client data privacy)',
+      'Bronze-Silver-Gold Medallion Collaboration',
+      'SOW/SOP & Project Estimation Inputs',
+    ],
+  },
+];
+
+export const HOW_I_WORK: ApproachStep[] = [
+  {
+    step: '01',
+    title: 'Discovery & Documentation',
+    description:
+      'Lead client calls to clarify business goals, then author structured Business Requirement Documents (BRDs) and per-dashboard KPI Definition / Business Rules sheets from scratch.',
+    deliverables: ['Client Discovery Calls', 'BRD Authoring', 'KPI Business Rules'],
+  },
+  {
+    step: '02',
+    title: 'Data Modeling & Collaboration',
+    description:
+      'Define fact/dimension granularity and keys, align with Data Engineers on Gold-layer tables, and review architectural decisions with the Solution Architect and Tech Lead.',
+    deliverables: ['Table Grain & Keys', 'Gold Star Schema', 'Architecture Reviews'],
+  },
+  {
+    step: '03',
+    title: 'Validation & Reconciliation',
+    description:
+      'Run SQL-level variance and outlier checks, resolve cross-source discrepancies (such as dropped adjustment transactions), and verify output directly with business users during UAT.',
+    deliverables: ['SQL Reconciliation', 'Adjustment RCA', 'UAT Sign-Off'],
+  },
+  {
+    step: '04',
+    title: 'Delivery & Governance',
+    description:
+      'Ship performant DirectLake reports backed by Entra ID security groups, automated refresh dependencies, and clear walkthrough demos for smooth user adoption.',
+    deliverables: ['DirectLake Models', 'Entra ID Governance', 'Stakeholder Demos'],
   },
 ];
 
 export const CERTIFICATIONS: Certification[] = [
   {
-    code: 'DP-700',
-    title: 'Microsoft Certified: Fabric Data Engineer Associate',
-    issuer: 'Microsoft',
-    category: 'Fabric',
-    description: 'Implementing and managing enterprise-scale data ingestion, transformation, and Lakehouse/Warehouse solutions in Microsoft Fabric.',
-    verifyUrl: 'https://learn.microsoft.com/en-us/users/prafuljain-9232/credentials/16c89129e8c3e700',
-    imageSrc: 'certifications/dp-700.png',
-    credentialId: '16C89129E8C3E700',
-    certNumber: '957D1H-A9E294',
-    earnedDate: 'Nov 25, 2025',
-    expirationDate: 'Nov 25, 2027',
-  },
-  {
-    code: 'DP-600',
-    title: 'Microsoft Certified: Fabric Analytics Engineer Associate',
-    issuer: 'Microsoft',
-    category: 'Fabric',
-    description: 'Designing, building, and governing semantic models, DirectLake architectures, and enterprise analytics in Microsoft Fabric.',
-    verifyUrl: 'https://learn.microsoft.com/en-us/users/prafuljain-9232/credentials/c84ab5f85e80ee2c',
-    imageSrc: 'certifications/dp-600.png',
-    credentialId: 'C84AB5F85E80EE2C',
-    certNumber: '0B2E5C-39WB06',
-    earnedDate: 'Dec 18, 2025',
-    expirationDate: 'Dec 18, 2027',
-  },
-  {
     code: 'PL-300',
     title: 'Microsoft Certified: Power BI Data Analyst Associate',
     issuer: 'Microsoft',
     category: 'BI',
-    description: 'Preparing, modeling, visualizing, and analyzing enterprise data with Power BI, DAX, and Power Query.',
+    description:
+      'Preparing, modeling, visualizing, and analyzing enterprise data with Power BI, semi-additive DAX, and Power Query.',
     verifyUrl: 'https://learn.microsoft.com/en-us/users/prafuljain-9232/credentials/28efd991bc3a7f37',
     imageSrc: 'certifications/pl-300.png',
     credentialId: '28EFD991BC3A7F37',
@@ -333,11 +461,40 @@ export const CERTIFICATIONS: Certification[] = [
     expirationDate: 'Jun 14, 2028',
   },
   {
+    code: 'DP-600',
+    title: 'Microsoft Certified: Fabric Analytics Engineer Associate',
+    issuer: 'Microsoft',
+    category: 'Fabric',
+    description:
+      'Designing, building, and governing semantic models, DirectLake architectures, and enterprise analytics in Microsoft Fabric.',
+    verifyUrl: 'https://learn.microsoft.com/en-us/users/prafuljain-9232/credentials/c84ab5f85e80ee2c',
+    imageSrc: 'certifications/dp-600.png',
+    credentialId: 'C84AB5F85E80EE2C',
+    certNumber: '0B2E5C-39WB06',
+    earnedDate: 'Dec 18, 2025',
+    expirationDate: 'Dec 18, 2027',
+  },
+  {
+    code: 'DP-700',
+    title: 'Microsoft Certified: Fabric Data Engineer Associate',
+    issuer: 'Microsoft',
+    category: 'Fabric',
+    description:
+      'Implementing and managing enterprise-scale data ingestion, transformation, and Lakehouse/Warehouse solutions in Microsoft Fabric.',
+    verifyUrl: 'https://learn.microsoft.com/en-us/users/prafuljain-9232/credentials/16c89129e8c3e700',
+    imageSrc: 'certifications/dp-700.png',
+    credentialId: '16C89129E8C3E700',
+    certNumber: '957D1H-A9E294',
+    earnedDate: 'Nov 25, 2025',
+    expirationDate: 'Nov 25, 2027',
+  },
+  {
     code: 'PL-900',
     title: 'Microsoft Certified: Power Platform Fundamentals',
     issuer: 'Microsoft',
     category: 'Platform',
-    description: 'Business value and core capabilities across Power BI, Power Automate, and the Microsoft Power Platform ecosystem.',
+    description:
+      'Business value and core capabilities across Power BI, Power Automate, and the Microsoft Power Platform ecosystem.',
     verifyUrl: 'https://learn.microsoft.com/en-us/users/prafuljain-9232/credentials/f17d8a65a71591e2',
     imageSrc: 'certifications/pl-900.png',
     credentialId: 'F17D8A65A71591E2',
@@ -350,7 +507,8 @@ export const CERTIFICATIONS: Certification[] = [
     title: 'Microsoft Certified: Azure Fundamentals',
     issuer: 'Microsoft',
     category: 'Cloud',
-    description: 'Foundational cloud architecture, security, governance, and Azure data services.',
+    description:
+      'Foundational cloud architecture, Entra ID governance, security, and Azure data services.',
     verifyUrl: 'https://learn.microsoft.com/en-us/users/prafuljain-9232/credentials/531eb264b4a9d660',
     imageSrc: 'certifications/az-900.png',
     credentialId: '531EB264B4A9D660',
@@ -360,29 +518,48 @@ export const CERTIFICATIONS: Certification[] = [
   },
 ];
 
+export const AWARDS_RECOGNITION: AwardItem[] = [
+  {
+    id: 'client-appreciation',
+    badge: '3x Client Recognition',
+    title: '3x Formal Client Appreciation Emails',
+    period: '2025 - 2026',
+    description:
+      'Awarded by US wealth management client stakeholders for greenfield BI module ownership and delivery quality.',
+  },
+  {
+    id: 'pat-on-the-back',
+    badge: '2x Internal Award',
+    title: '2x "Pat on the Back" Award',
+    period: 'Hexaview Technologies',
+    description:
+      'Recognized twice at Hexaview Technologies for BI ownership, DirectLake implementation, and dependable delivery.',
+  },
+];
+
 export const EDUCATION = {
-  institution: 'Dr. A. P. J. Abdul Kalam Technical University',
+  institution: 'Dr. A. P. J. Abdul Kalam Technical University (AKTU)',
   degree: 'Bachelor of Technology (B.Tech) in Information Technology',
-  period: '2020 – 2024',
+  period: '2020 - 2024',
   grade: 'CGPA: 8.95 / 10.0',
-  honors: 'AKTU 5th Rank Holder',
+  honors: 'University Rank Holder (AKTU 5th Rank)',
 };
 
 export const HERO_PHOTO: PhotoSlot = {
   id: 'hero',
   src: 'photos/linkedin4.png',
-  alt: 'Praful Jain — Data Analyst & Analytics Engineer',
+  alt: 'Praful Jain | BI & Data Analyst',
   caption: 'Praful Jain',
-  subcaption: 'Data Analyst · Noida, India',
-  aspect: 'aspect-[4/5]',
+  subcaption: 'BI & Data Analyst · Noida, India',
+  aspect: 'aspect-square',
 };
 
 export const ABOUT_PHOTO: PhotoSlot = {
   id: 'about',
   src: 'photos/img1.png',
-  alt: 'Praful Jain — Editorial Portrait',
+  alt: 'Praful Jain | Editorial Portrait',
   caption: 'Precision in every model. Clarity in every decision.',
-  subcaption: 'Hexaview Technologies · US Financial Services BI',
+  subcaption: 'Hexaview Technologies · US Wealth Management BI',
   aspect: 'aspect-[4/5]',
 };
 
@@ -435,7 +612,7 @@ export const GALLERY_PHOTOS: PhotoSlot[] = [
   {
     id: 'gallery-spotlight',
     src: 'photos/gallery-1.png',
-    alt: 'Global Fabric Days 2026 Volunteer Spotlight — Praful Jain',
+    alt: 'Global Fabric Days 2026 Volunteer Spotlight | Praful Jain',
     caption: '06 · Volunteer Spotlight',
     subcaption: 'Global Fabric Days 2026 · Microsoft Campus, Gurgaon',
     aspect: 'aspect-[4/5]',

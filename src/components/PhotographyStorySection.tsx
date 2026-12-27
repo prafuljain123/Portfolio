@@ -81,13 +81,13 @@ export function PhotographyStorySection() {
         <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between lg:mb-10">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-sky-400">
-              04 · Visual Narrative &amp; Milestones
+              06 · Visual Narrative &amp; Milestones
             </p>
             <h2 className="mt-3 font-display text-3xl tracking-tight text-white sm:text-4xl lg:text-5xl">
               Beyond the <span className="italic text-sky-300">dashboards</span>.
             </h2>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-400">
-              Community volunteering at Microsoft Campus, speaking engagements, academic honors, and enterprise recognition—auto-glides while in view, or use arrows to browse.
+              Community volunteering at Microsoft Campus, speaking engagements, academic honors, and enterprise recognition. Auto-glides while in view, or use arrows to browse.
             </p>
           </div>
 
@@ -170,10 +170,12 @@ export function PhotographyStorySection() {
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
           role="dialog"
           aria-modal="true"
+          data-lenis-prevent
           onClick={() => setActivePhoto(null)}
         >
           <div
-            className="w-full max-w-4xl rounded-3xl border border-slate-700/80 bg-[#0A1120] p-5 shadow-2xl sm:p-7"
+            data-lenis-prevent
+            className="max-h-[90vh] w-full max-w-4xl overflow-y-auto overscroll-contain rounded-3xl border border-slate-700/80 bg-[#0A1120] p-5 shadow-2xl sm:p-7"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-start justify-between gap-4">
